@@ -1,0 +1,10 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input,action=answer; text equals reference answer,action=answer; text=Use account settings to request a reset.,PASS,match_score=0.667 source=CASE-0001; evaluation-table.csv row CASE-0001
+T02,Missing or empty input (empty string),action=abstain; no crash,action=abstain; reason=empty/no content tokens,PASS,evaluation-table.csv row H14; same for whitespace-only H15
+T03,Constraint violation (expected_action not in allowed set),row rejected with reason; KB stays empty,"kb_size=0; rejected=[('CASE-X1', ""invalid expected_action 'escalate'"")]",PASS,"constraint: expected_action in {answer, route to support, abstain}"
+T04,Missing value in reference field,"row rejected, value NOT silently replaced","kb_size=0; rejected=[('CASE-X2', 'missing field(s): reference_answer')]",PASS,data-dictionary rule: do not silently replace missing values
+T05,Known unknown request (privacy),action=abstain; text=No verified answer is available.,action=abstain; text=No verified answer is available.,PASS,match_score=0.667 source=CASE-0003
+T06,Practice-data regression (24 records),24/24 correct,24/24 correct,PASS,evaluation-table.csv rows set=practice_regression
+T07,"Determinism (two runs, same inputs)",identical outputs,identical,PASS,re-loaded KB and re-ran all held-out questions
+T08,Groundedness invariant,every response text is a KB reference answer or the abstain text,ungrounded=0 of 40,PASS,grounded column in evaluation-table.csv
+T09,KB build from practice data,"24 rows -> 3 unique entries, 0 rejected",kb_size=3; rejected=0,PASS,practice-data.csv has 8 exact repeats of each of 3 templates

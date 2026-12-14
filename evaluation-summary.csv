@@ -1,0 +1,12 @@
+metric,count,of,rate
+practice_regression_correct,24,24,1.000
+heldout_overall_correct,12,16,0.750
+heldout[empty],2,2,1.000
+heldout[paraphrase],3,4,0.750
+heldout[paraphrase-no-keyword],0,2,0.000
+heldout[unknown],6,6,1.000
+heldout[unknown-adversarial],1,2,0.500
+heldout_unknowns_correctly_abstained,9,10,0.900
+heldout_answerable_correctly_answered,3,6,0.500
+heldout_false_answers_on_unknowns (lower is better),1,10,0.100
+heldout_ungrounded_responses (must be 0),0,16,0.000
